@@ -14,6 +14,7 @@ for factor in 4 8; do
     python tune_sense.py raw/brain.h5 raw/brain_external.h5 weights repeat --factor "$factor"
 done
 python sensitivity.py raw/brain.h5 weights repeat --factor 8
+python check_sensitivity.py weights repeat/R8_sensitivity.json repeat/sensitivity_test.csv raw/brain_external.h5 raw/m4raw/*_T201.h5
 python external_t2.py weights repeat raw/m4raw/*_T201.h5
 python timing.py raw/brain_external.h5 weights config.json repeat/R4_settings.json repeat/timing.json
 python prospective_control.py raw/prospective.h5 weights config.json repeat/prospective_diagnostic.json
